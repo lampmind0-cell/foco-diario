@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a4c">
+  <title>Foco Diário</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Ícones SVG próprios, reutilizados com <use> -->
+  <svg hidden>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 010 12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap">
+      <h1>Foco Diário</h1>
+      <p id="resumo" aria-live="polite"></p>
+      <progress id="barra" max="100" value="0" aria-label="Progresso das tarefas"></progress>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="aviso" role="alert" hidden></p>
+
+    <section aria-labelledby="t-form">
+      <h2 id="t-form">Nova tarefa</h2>
+      <form id="form" novalidate>
+        <label for="titulo">O que precisa de fazer?</label>
+        <input id="titulo" maxlength="200" autocomplete="off" required>
+        <div class="par">
+          <div><label for="prazo">Prazo (opcional)</label><input id="prazo" type="date"></div>
+          <div><label for="prioridade">Prioridade</label>
+            <select id="prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select></div>
+        </div>
+        <p id="erro" class="erro" role="alert"></p>
+        <button id="guardar" class="principal">Adicionar tarefa</button>
+        <button id="cancelar" type="button" hidden>Cancelar edição</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="t-lista">
+      <h2 id="t-lista">As suas tarefas</h2>
+      <label for="pesquisa">Pesquisar</label>
+      <input id="pesquisa" type="search">
+      <div class="filtros" role="group" aria-label="Filtrar tarefas">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+        <button type="button" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+      </div>
+      <p id="vazio" class="vazio"></p>
+      <ul id="lista"></ul>
+    </section>
+
+    <section aria-labelledby="t-instalar">
+      <h2 id="t-instalar">Instalar no telemóvel</h2>
+      <button id="instalar" type="button" class="principal" hidden>Instalar Foco Diário</button>
+      <p><strong>Android (Chrome):</strong> abra o menu ⋮ e escolha “Instalar app” ou “Adicionar ao ecrã principal”.</p>
+      <p><strong>iPhone (Safari):</strong> toque em Partilhar e depois em “Adicionar ao ecrã principal”.</p>
+      <p class="nota">As tarefas ficam apenas neste navegador e neste aparelho.</p>
+    </section>
+  </main>
+
+  <dialog id="confirmar" aria-labelledby="t-conf">
+    <h2 id="t-conf">Eliminar tarefa?</h2>
+    <p id="conf-texto"></p>
+    <button id="nao" type="button" autofocus>Manter tarefa</button>
+    <button id="sim" type="button" class="perigo">Eliminar tarefa</button>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

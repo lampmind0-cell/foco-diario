@@ -1,0 +1,37 @@
+/* Cores: azul-marinho e verde */
+:root { --marinho:#102a4c; --verde:#13734b; --fundo:#f3f6f8; --texto:#172333; --suave:#526174; --linha:#cbd5df; --vermelho:#a32626; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui,sans-serif; }
+.wrap { width:100%; max-width:44rem; margin:auto; padding:1rem; }
+header { background:var(--marinho); color:#fff; }
+h1 { margin:.5rem 0 0; font-size:2rem; }
+h2 { margin:0 0 .75rem; font-size:1.25rem; color:var(--marinho); }
+progress { width:100%; height:.75rem; accent-color:#35c98a; }
+section { background:#fff; border:1px solid var(--linha); border-radius:.75rem; padding:1rem; margin-bottom:1rem; }
+label { display:block; font-weight:600; margin-bottom:.25rem; }
+/* Áreas de toque com pelo menos 44px */
+input,select,button { font:inherit; min-height:44px; border-radius:.5rem; border:1px solid #718096; padding:.5rem .75rem; max-width:100%; background:#fff; color:var(--texto); }
+input,select { width:100%; margin-bottom:.75rem; }
+button { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.4rem; }
+.principal { background:var(--verde); border-color:var(--verde); color:#fff; font-weight:600; }
+.perigo { background:var(--vermelho); border-color:var(--vermelho); color:#fff; }
+:focus-visible { outline:3px solid #d18b00; outline-offset:2px; }
+.par { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:0 .75rem; }
+.filtros { display:flex; flex-wrap:wrap; gap:.5rem; }
+.filtros button { flex:1; }
+.filtros [aria-pressed=true] { background:var(--marinho); color:#fff; }
+ul { list-style:none; margin:0; padding:0; }
+li { border-top:1px solid var(--linha); padding:.9rem 0; }
+li p { margin:0 0 .5rem; overflow-wrap:anywhere; }
+li .nome { font-weight:600; }
+li.feita .nome { text-decoration:line-through; color:var(--suave); }
+li small { display:block; color:var(--suave); font-weight:400; }
+li.atrasada small { color:var(--vermelho); }
+.acoes { display:flex; flex-wrap:wrap; gap:.5rem; }
+svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.vazio,.nota { color:var(--suave); }
+.erro { color:var(--vermelho); margin:0 0 .5rem; }
+#aviso { background:#fff3cd; border:1px solid #a87900; padding:.75rem; border-radius:.5rem; }
+dialog { border:0; border-radius:.75rem; width:min(92vw,24rem); overflow-wrap:anywhere; }
+dialog::backdrop { background:rgb(16 42 76 / .65); }
